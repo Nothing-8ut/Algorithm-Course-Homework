@@ -29,18 +29,7 @@ int main()
 
     /*
         读取序列，同时计算前缀和。
-
         sum[i] 表示前 i 个数的总和。
-
-        例如序列是：
-        2 4 1 3
-
-        那么：
-        sum[0] = 0
-        sum[1] = 2
-        sum[2] = 6
-        sum[3] = 7
-        sum[4] = 10
     */
     sum[0] = 0;
 
@@ -107,17 +96,7 @@ int main()
                     当前这种切法的最大段和，
                     就是这两个数中较大的一个。
                 */
-                long long maxSum;
-
-                if (pre[j] > lastSum)
-                {
-                    maxSum = pre[j];
-                }
-                else
-                {
-                    maxSum = lastSum;
-                }
-
+                long long maxSum = max(pre[j], lastSum);
                 /*
                     题目要求最大段和尽量小。
 
