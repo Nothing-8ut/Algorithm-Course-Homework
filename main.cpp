@@ -146,6 +146,7 @@ int main()
 
     // pre[n] 就是最终答案
     fout << pre[n] << endl;
+    cout << "最小的最大段和为：" << pre[n] << endl;
 
     fin.close();
     fout.close();
