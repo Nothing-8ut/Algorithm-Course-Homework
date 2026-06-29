@@ -139,6 +139,7 @@ O(n)
 ```cpp
 #include <iostream>
 #include <fstream>
+#include <algorithm>
 
 using namespace std;
 
@@ -179,12 +180,7 @@ int main()
             for (int j = k - 1; j < i; j++)
             {
                 long long lastSum = sum[i] - sum[j];
-                long long maxSum;
-
-                if (pre[j] > lastSum)
-                    maxSum = pre[j];
-                else
-                    maxSum = lastSum;
+                long long maxSum = max(pre[j], lastSum);
 
                 if (maxSum < now[i])
                     now[i] = maxSum;
